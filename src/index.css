@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Amiri", Georgia, serif;
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --color-cream-bg: #F6F2EA;
+  --color-cream-warm: #EDE6D6;
+  --color-cream-card: #FBF8F1;
+  --color-burgundy: #5C191E;
+  --color-burgundy-hover: #491216;
+  --color-gold: #B89652;
+  --color-gold-border: #C5A565;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F6F2EA;
+    color: #5C191E;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #F6F2EA;
+    background-image:
+      radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+      linear-gradient(160deg, #F6F2EA 0%, #F2ECE0 52%, #EDE6D6 100%);
+    background-attachment: fixed;
+  }
+}
+
+.bio-card-item {
+  background-color: #FBF8F1;
+  border: 1px solid #C5A565;
+  box-shadow:
+    0 6px 18px -8px rgba(92, 25, 30, 0.1),
+    0 2px 6px -2px rgba(184, 150, 82, 0.14);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bio-card-item:hover {
+  transform: translateY(-2px);
+  border-color: #B89652;
+  background-color: #FFFDF8;
+  box-shadow:
+    0 12px 24px -10px rgba(92, 25, 30, 0.14),
+    0 4px 12px -4px rgba(184, 150, 82, 0.24);
+}
+
+.bio-card-item:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.call-pill-btn {
+  background-color: #5C191E;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -4px rgba(92, 25, 30, 0.35);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.call-pill-btn:hover {
+  transform: translateY(-1px);
+  background-color: #491216;
+  box-shadow: 0 6px 16px -4px rgba(92, 25, 30, 0.45);
+}
+
+.call-pill-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: fadeRise 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-1 {
+  animation-delay: 45ms;
+}
+.delay-2 {
+  animation-delay: 90ms;
+}
+.delay-3 {
+  animation-delay: 135ms;
+}
+.delay-4 {
+  animation-delay: 180ms;
+}
+.delay-5 {
+  animation-delay: 225ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+  .bio-card-item,
+  .call-pill-btn {
+    transition: none;
+  }
+  .bio-card-item:hover,
+  .call-pill-btn:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "الاتحاد للساعات",
+  "description": "الصفحة الرسمية لروابط التواصل والطلب المباشر للاتحاد للساعات (ALETIHAD WATCHES) — صنعاء، باب السلام.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
