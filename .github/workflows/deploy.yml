@@ -21,22 +21,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
+      - name: Locate project directory and build
+        run: |
+          if [ -f "package.json" ]; then
+            APP_DIR="."
+          elif [ -f "al.ittihad_soshel_medea/package.json" ]; then
+            APP_DIR="al.ittihad_soshel_medea"
+          else
+            APP_DIR=$(dirname "$(find . -maxdepth 3 -name "package.json" -not -path "*/node_modules/*" | head -n 1)")
+          fi
+          echo "Using project directory: $APP_DIR"
+          cd "$APP_DIR"
+          npm install
+          npm run build
+          echo "DIST_PATH=$APP_DIR/dist" >> "$GITHUB_ENV"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ${{ env.DIST_PATH }}
 
   deploy:
     environment:
